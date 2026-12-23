@@ -1,0 +1,18 @@
+RESULTS OF THE PRE-TRAINED NETWORK (weights in hdl/mem/)
+=========================================================
+Tested on audio clips, people and synthetic sounds that the network NEVER saw
+during training.
+
+Final result (with caution = 2.55 and the 8-of-16 voting of the hardware):
+  * detection per event (whole clip): 81.9% on average
+      doorbell 40/60, alarm 29/38, baby 2/2, knock 6/6, voice 2/3
+  * false alarms in the background-noise test set (20 kinds of home noise):
+      1.7 every 10 minutes
+
+Per single 33 ms window the accuracy is lower (about 50-60% on average).
+The voting in the hardware combines many windows, and that is what makes the
+system get the event right.
+
+Important: these test clips were recorded with other microphones. On the real
+board the numbers may be different. To adapt the network to your room, record
+sounds through the board (collect.py) and run train.py again.
