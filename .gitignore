@@ -1,0 +1,17 @@
+# Vivado project and temporary files
+vivado/
+*.jou
+*.log
+*.str
+.Xil/
+# Python
+__pycache__/
+*.pyc
+.venv/
+# Simulation outputs
+*.vvp
+*.vcd
+*.ppm
+# Dataset and local history
+python/dataset/
+python/history.csv
